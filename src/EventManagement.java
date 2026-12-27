@@ -220,7 +220,7 @@ public class EventManagement {
     public double calculateProfit(FilterResults filteredResults, double concertProfitInPercentage, double galaProfitInPercentage, double screeningProfitInPercentage, double workshopProfitInPercentage){
         if(filteredResults == null) throw new IllegalArgumentException("FilterResults object can not be null");
 
-        ProfitsCalculatorVisitor profitsCalculator = new ProfitsCalculatorVisitor(concertProfitInPercentage,galaProfitInPercentage,screeningProfitInPercentage,workshopProfitInPercentage);
+        ProfitsCalculatorVisitor profitsCalculator = new ProfitsCalculatorVisitor(concertProfitInPercentage, workshopProfitInPercentage, galaProfitInPercentage, screeningProfitInPercentage);
 
         return profitsCalculator.calculateProfits(filteredResults);
     }

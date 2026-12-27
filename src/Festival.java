@@ -9,7 +9,7 @@ import java.util.Optional;
  */
 public class Festival extends BasicTemplateEvent {
 
-    private final static double discount = 0.8; // the discount applied on the tickets of the festival
+    public static final double DISCOUNT = 0.8; // the discount applied on the tickets of the festival
     private final ArrayList<Event> LIST_OF_EVENTS = new ArrayList<>(); // the list of events in the festival
 
     /**
@@ -111,7 +111,7 @@ public class Festival extends BasicTemplateEvent {
 
         }
 
-        ticketPrice = ticketPrice * (1-discount);
+        ticketPrice = passPrice(ticketPrice);
 
         try {
             return new Festival(name, location, date, ticketPrice, numberOfTickets, events);
@@ -134,5 +134,15 @@ public class Festival extends BasicTemplateEvent {
         for(Event e: LIST_OF_EVENTS){
             e.acceptVisitor(visitor);
         }
+    }
+
+    public static double passPrice(double total) {
+        return Math.round(total * (1-DISCOUNT) * 100) / 100.0;
+    }
+
+    public List<Event> entries() { return List.copyOf(LIST_OF_EVENTS); }
+
+    public double combinedPrice() {
+        return LIST_OF_EVENTS.stream().mapToDouble(e -> e.getPrice().orElse(0.0)).sum();
     }
 }
